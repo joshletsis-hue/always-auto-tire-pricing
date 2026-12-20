@@ -1,0 +1,119 @@
+{
+ "listings": [
+  {
+   "id": "1FTFW1E50NFA00001",
+   "vin": "1FTFW1E50NFA00001",
+   "price": 38000,
+   "miles": 40000,
+   "dom_active": 94,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Austin Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Austin",
+    "zip": "78701",
+    "latitude": 30.27,
+    "longitude": -97.74
+   }
+  },
+  {
+   "id": "1FTFW1E50NFA00002",
+   "vin": "1FTFW1E50NFA00002",
+   "price": 41000,
+   "miles": 40000,
+   "dom_active": 71,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Austin Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Austin",
+    "zip": "78701",
+    "latitude": 30.27,
+    "longitude": -97.74
+   }
+  },
+  {
+   "id": "1FTFW1E50NFA00003",
+   "vin": "1FTFW1E50NFA00003",
+   "price": 38000,
+   "miles": 40000,
+   "dom_active": 20,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Austin Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Austin",
+    "zip": "78701",
+    "latitude": 30.27,
+    "longitude": -97.74
+   }
+  },
+  {
+   "id": "1FTFW1E50NFA00004",
+   "vin": "1FTFW1E50NFA00004",
+   "price": 38000,
+   "miles": 40000,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Austin Ford",
+    "dealer_type": "franchise",
+    "state": "OH",
+    "city": "Austin",
+    "zip": "78701",
+    "latitude": 39.96,
+    "longitude": -83.0
+   }
+  },
+  {
+   "id": "1FTFW1E50NFA00005",
+   "vin": "1FTFW1E50NFA00005",
+   "price": 38000,
+   "miles": 40000,
+   "dom_active": 120,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d9",
+    "name": "OKC Ford",
+    "dealer_type": "franchise",
+    "state": "OK",
+    "city": "Austin",
+    "zip": "78701",
+    "latitude": 35.47,
+    "longitude": -97.52
+   }
+  }
+ ]
+}

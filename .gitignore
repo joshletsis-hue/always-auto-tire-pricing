@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+config.toml
+data/hunter.sqlite
+data/buy_box.csv
+data/dealer_contacts.csv
+outbox/
+.env

@@ -1,0 +1,4 @@
+label,year_min,year_max,make,model,trim_contains,max_miles,max_price,target_retail,recon_estimate,target_gross
+F-150 XLT/Lariat,2020,2024,Ford,F-150,,80000,42000,,1500,3000
+Tacoma,2019,2024,Toyota,Tacoma,,90000,38000,,1200,3000
+Silverado 1500 LT,2020,2024,Chevrolet,Silverado 1500,LT,80000,42000,,1500,3000

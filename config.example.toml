@@ -1,0 +1,33 @@
+# Copy to config.toml and fill in. Secrets go in env vars, never here:
+#   MARKETCHECK_API_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
+
+origin_zip = "00000"          # your store
+origin_lat = 0.0
+origin_lon = 0.0
+radius_miles = 750
+min_days_on_market = 60
+
+excluded_states = ["CT","DE","IA","IL","IN","MA","MD","ME","MI","MN","ND","NE",
+                   "NH","NJ","NY","OH","PA","RI","SD","VT","WI","WV"]
+
+buy_box_csv = "data/buy_box.csv"
+dealer_contacts_csv = "data/dealer_contacts.csv"
+db_path = "data/hunter.sqlite"
+outbox_dir = "outbox"
+
+dealer_cooldown_days = 14
+max_units_per_email = 6
+include_offer_in_email = true
+send_email = false            # stays false until you've read 20 drafts and like them
+
+company_name = "Always Auto"
+buyer_name = "Josh"
+buyer_title = "Used Vehicle Buyer"
+buyer_phone = ""
+buyer_email = ""
+
+[cost]
+transport_per_mile = 1.10
+transport_minimum = 250
+pack = 0
+buy_fee = 0
