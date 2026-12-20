@@ -1,6 +1,6 @@
 # Aged Unit Hunter
 
-Finds used cars sitting **60+ days** at **franchise (new-car) dealers** within **750 miles**,
+Finds used cars, from Wichita Falls (76301), sitting **60+ days** at **franchise (new-car) dealers** within **750 miles**,
 skips salt/Rust Belt and Plains states, checks each one against **your buy box**, works out
 a max offer (retail basis − recon − gross − transport − pack), and writes **one wholesale
 pitch per dealer** in your voice. It also writes a call sheet and remembers who you've
@@ -11,10 +11,16 @@ already contacted.
    Cars.com / AutoTrader / CarGurus listings and returns days on market, VIN, and whether the
    dealer is franchise or independent. Scraping those sites breaks their terms and gets
    blocked.
-2. **Buy box comes from `data/buy_box.csv`.** vAuto has no public API for your appraisal
-   rules. Export your Stocking Guide or Vehicle Lists from Provision and map the columns,
-   or keep the file by hand. Fill in `target_retail`. If you leave it blank, the dealer's
-   asking price is used as your retail figure and you will overpay.
+2. **Appraisal follows your vAuto method.** For each candidate it pulls comps (same
+   year, make, model and trim, ±20k miles) around Wichita Falls. It starts at 250 miles,
+   widens to 500, then 800, until it has 15 cars (it accepts 10 at the widest radius).
+   Retail = market average × 95%.
+   Max offer = retail − $1,500 recon − gross − transport.
+   - Units with too few comps go to `appraise_in_vauto.csv` for you to appraise by hand.
+   - Units where your number is more than 20% under their ask go to `priced_out.csv`, not
+     email.
+   - `data/buy_box.csv` controls which year/make/model/miles you want. Per-row recon,
+     gross and retail columns are optional overrides.
 3. **Outreach:** if `data/dealer_contacts.csv` has the UCM's email, the message goes to
    them (only when `send_email = true`). Otherwise it's saved as an `.eml` draft, and the
    dealer goes on `outbox/<date>/call_sheet.csv` for a phone call.

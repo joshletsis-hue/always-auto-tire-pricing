@@ -1,20 +1,32 @@
-"""Pure filtering/scoring logic, separate from I/O so it can be tested."""
+"""Filtering/scoring logic. Pricing is injected so tests don't hit the API."""
 from __future__ import annotations
 
-from typing import Iterable
+from dataclasses import dataclass, field
+from typing import Callable, Iterable
 
+from .appraise import MarketPrice
 from .buybox import BuyRule
 from .config import Settings
 from .geo import haversine_miles, road_miles
 from .models import Listing, Match
 
+PriceFn = Callable[[Listing], MarketPrice | None]
 
-def evaluate(listings: Iterable[Listing], rules: list[BuyRule], s: Settings) -> list[Match]:
+
+@dataclass
+class Result:
+    matches: list[Match] = field(default_factory=list)
+    thin_market: list[Listing] = field(default_factory=list)  # appraise these by hand in vAuto
+    priced_out: list[Match] = field(default_factory=list)     # offer <= 0, or ask far above it
+
+
+def evaluate(listings: Iterable[Listing], rules: list[BuyRule], s: Settings, price_fn: PriceFn) -> Result:
     seen: set[str] = set()
-    out: list[Match] = []
+    res = Result()
     for l in listings:
         if l.vin in seen:
             continue
+        seen.add(l.vin)
         if l.dealer_type and l.dealer_type != "franchise":
             continue
         if l.dealer_state in s.excluded_states:
@@ -29,15 +41,25 @@ def evaluate(listings: Iterable[Listing], rules: list[BuyRule], s: Settings) -> 
         rule = next((r for r in rules if r.matches(l)), None)
         if not rule:
             continue
+        # Cheap filters first; comps cost API calls.
+        if rule.target_retail:
+            mp = MarketPrice(rule.target_retail / s.appraisal.price_to_market, 0, 0)
+        else:
+            mp = price_fn(l)
+            if mp is None:
+                res.thin_market.append(l)
+                continue
         transport = max(s.cost.transport_minimum, road_miles(dist) * s.cost.transport_per_mile)
-        offer = rule.max_offer(l, transport, s.cost)
-        if offer <= 0:
-            continue
-        seen.add(l.vin)
-        out.append(Match(l, rule.label, round(dist), round(transport), offer))
-    # Oldest, closest-to-ask units first: highest odds of a yes.
-    out.sort(key=lambda m: (-m.listing.days_on_market, m.spread / max(m.listing.price, 1)))
-    return out
+        offer = rule.max_offer(mp.retail(s.appraisal.price_to_market), transport, s)
+        m = Match(l, rule.label, round(dist), round(transport), offer,
+                  mp.market_avg, mp.comp_count, mp.radius_used)
+        if offer <= 0 or offer < l.price * (1 - s.max_spread_pct):
+            res.priced_out.append(m)
+        else:
+            res.matches.append(m)
+    # Oldest units first, then smallest gap between their ask and our number.
+    res.matches.sort(key=lambda m: (-m.listing.days_on_market, m.spread / max(m.listing.price, 1)))
+    return res
 
 
 def group_by_dealer(matches: list[Match]) -> dict[str, list[Match]]:

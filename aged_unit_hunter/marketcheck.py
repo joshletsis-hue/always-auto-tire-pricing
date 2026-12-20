@@ -67,6 +67,36 @@ class MarketCheckClient:
                 break
             time.sleep(self.pause)
 
+    def comps(self, l: Listing, origin_lat: float, origin_lon: float, radius: int,
+              mileage_band: int) -> list[float]:
+        """Asking prices of comparable retail listings around OUR store (any dealer type,
+        like vAuto's comp set). Excludes the subject VIN."""
+        params = {
+            "api_key": self.api_key,
+            "car_type": "used",
+            "latitude": origin_lat,
+            "longitude": origin_lon,
+            "radius": radius,
+            "year": l.year,
+            "make": l.make,
+            "model": l.model,
+            "miles_range": f"{max(0, l.miles - mileage_band)}-{l.miles + mileage_band}",
+            "rows": PAGE_SIZE,
+            "start": 0,
+        }
+        if l.trim:
+            params["trim"] = l.trim
+        prices: list[float] = []
+        while params["start"] < 150:  # 3 pages is plenty for a 15-20 car comp set
+            resp = self._get(params)
+            rows = resp.get("listings", [])
+            prices += [float(r["price"]) for r in rows if r.get("price") and r.get("vin") != l.vin]
+            params["start"] += PAGE_SIZE
+            if len(rows) < PAGE_SIZE:
+                break
+            time.sleep(self.pause)
+        return prices
+
     def _get(self, params: dict) -> dict:
         for attempt in range(4):
             r = self.session.get(BASE_URL, params=params, timeout=30)

@@ -1,9 +1,9 @@
 # Copy to config.toml and fill in. Secrets go in env vars, never here:
 #   MARKETCHECK_API_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
 
-origin_zip = "00000"          # your store
-origin_lat = 0.0
-origin_lon = 0.0
+origin_zip = "76301"          # Wichita Falls, TX
+origin_lat = 33.9137
+origin_lon = -98.4934
 radius_miles = 750
 min_days_on_market = 60
 
@@ -17,6 +17,7 @@ outbox_dir = "outbox"
 
 dealer_cooldown_days = 14
 max_units_per_email = 6
+max_spread_pct = 0.20         # don't email offers more than 20% under their ask
 include_offer_in_email = true
 send_email = false            # stays false until you've read 20 drafts and like them
 
@@ -31,3 +32,13 @@ transport_per_mile = 1.10
 transport_minimum = 250
 pack = 0
 buy_fee = 0
+
+# Your vAuto method: widen the comp radius until 15+ cars, retail at 95% of market.
+[appraisal]
+comp_radii = [250, 500, 800]
+min_comps = 10
+target_comps = 15
+price_to_market = 0.95
+recon = 1500
+target_gross = 2500           # <-- set to the default gross your vAuto appraisals use
+comp_mileage_band = 20000

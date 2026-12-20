@@ -22,6 +22,19 @@ class CostModel:
 
 
 @dataclass
+class Appraisal:
+    """Josh's vAuto method: widen the radius until the comp set is big enough,
+    retail at 95% of market average, $1,500 recon."""
+    comp_radii: list[int] = field(default_factory=lambda: [250, 500, 800])
+    min_comps: int = 10        # below this at the widest radius -> appraise by hand
+    target_comps: int = 15     # stop widening once we have this many
+    price_to_market: float = 0.95
+    recon: float = 1500.0
+    target_gross: float = 2500.0   # set to your vAuto default appraisal gross
+    comp_mileage_band: int = 20000  # comps within +/- this many miles
+
+
+@dataclass
 class Settings:
     origin_zip: str
     origin_lat: float
@@ -35,6 +48,9 @@ class Settings:
     outbox_dir: str = "outbox"
     dealer_cooldown_days: int = 14
     max_units_per_email: int = 6
+    # Skip pitching if our number is more than this far under their ask. A $9k lowball
+    # on a $35k truck burns the relationship for nothing. Still lands on the call sheet.
+    max_spread_pct: float = 0.20
     include_offer_in_email: bool = True
     send_email: bool = False   # False = write drafts only. Flip on deliberately.
     company_name: str = "Always Auto"
@@ -43,6 +59,7 @@ class Settings:
     buyer_phone: str = ""
     buyer_email: str = ""
     cost: CostModel = field(default_factory=CostModel)
+    appraisal: Appraisal = field(default_factory=Appraisal)
 
     @property
     def marketcheck_api_key(self) -> str:
@@ -55,6 +72,7 @@ class Settings:
 def load_settings(path: str | Path) -> Settings:
     raw = tomllib.loads(Path(path).read_text())
     cost = CostModel(**raw.pop("cost", {}))
-    s = Settings(**raw, cost=cost)
+    appraisal = Appraisal(**raw.pop("appraisal", {}))
+    s = Settings(**raw, cost=cost, appraisal=appraisal)
     s.excluded_states = [x.strip().upper() for x in s.excluded_states]
     return s

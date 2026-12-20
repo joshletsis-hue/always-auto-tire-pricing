@@ -1,67 +1,104 @@
 from pathlib import Path
 
+from aged_unit_hunter.appraise import Appraiser, MarketPrice
 from aged_unit_hunter.buybox import BuyRule, load_buy_box
-from aged_unit_hunter.config import CostModel, Settings
+from aged_unit_hunter.config import Settings
 from aged_unit_hunter.marketcheck import parse_listing
 from aged_unit_hunter.outreach import compose
 from aged_unit_hunter.pipeline import evaluate, group_by_dealer
 from aged_unit_hunter.store import Store
 
-# Origin: Dallas, TX
-S = Settings(origin_zip="75201", origin_lat=32.78, origin_lon=-96.80, buyer_name="Josh")
-RULES = [BuyRule("F-150", 2020, 2024, "Ford", "F-150", max_miles=80000, max_price=42000,
-                 recon_estimate=1500, target_gross=3000)]
+# Origin: Wichita Falls, TX 76301
+S = Settings(origin_zip="76301", origin_lat=33.9137, origin_lon=-98.4934, buyer_name="Josh")
+RULES = [BuyRule("F-150", 2020, 2024, "Ford", "F-150", max_miles=80000, max_price=50000)]
+# market avg 40,000 -> retail 38,000 -> -1500 recon -2500 gross -transport
+FLAT = lambda l: MarketPrice(40000, 18, 250)
 
 
-def raw(vin, state="TX", lat=30.27, lon=-97.74, dom=75, dtype="franchise", price=38000,
+def raw(vin, state="TX", lat=32.78, lon=-96.80, dom=75, dtype="franchise", price=36000,
         miles=40000, make="Ford", model="F-150", dealer_id="d1"):
     return {"id": vin, "vin": vin, "price": price, "miles": miles, "dom_active": dom,
             "build": {"year": 2022, "make": make, "model": model, "trim": "XLT"},
-            "dealer": {"id": dealer_id, "name": "Austin Ford", "dealer_type": dtype, "state": state,
-                       "city": "Austin", "zip": "78701", "latitude": lat, "longitude": lon}}
+            "dealer": {"id": dealer_id, "name": "Dallas Ford", "dealer_type": dtype, "state": state,
+                       "city": "Dallas", "zip": "75201", "latitude": lat, "longitude": lon}}
 
 
-def run(*raws):
-    return evaluate([parse_listing(r) for r in raws], RULES, S)
+def run(*raws, price_fn=FLAT):
+    return evaluate([parse_listing(r) for r in raws], RULES, S, price_fn)
 
 
-def test_keeps_aged_franchise_unit_and_prices_offer():
-    [m] = run(raw("V1"))
-    # Austin ~182 mi straight, ~219 road @1.10 = ~240 -> floor 250
+def test_offer_uses_95_pct_of_market_and_1500_recon():
+    [m] = run(raw("V1")).matches
+    # Dallas ~ 115 mi straight, 138 road x 1.10 = 152 -> $250 minimum
     assert m.transport_cost == 250
-    assert m.max_offer == 33200  # 38000 - 1500 recon - 3000 gross - 250 transport, rounded down
+    assert m.max_offer == 33700  # 38000 - 1500 - 2500 - 250 = 33750 -> round down
+    assert m.their_price_to_market == 0.9
 
 
 def test_filters():
-    assert run(raw("V2", dom=30)) == []                       # too fresh
-    assert run(raw("V3", dtype="independent")) == []          # not a new-car dealer
-    assert run(raw("V4", state="OH", lat=39.96, lon=-83.0)) == []  # rust belt
-    assert run(raw("V5", state="CA", lat=34.05, lon=-118.24)) == []  # >750 mi
-    assert run(raw("V6", miles=120000)) == []                 # outside buy box
-    assert run(raw("V7", make="Toyota", model="Tacoma")) == []
+    assert run(raw("V2", dom=30)).matches == []
+    assert run(raw("V3", dtype="independent")).matches == []
+    assert run(raw("V4", state="OK", lat=35.47, lon=-97.52, dtype="franchise")).matches  # OK allowed
+    assert run(raw("V5", state="NE", lat=41.26, lon=-95.93)).matches == []   # excluded
+    assert run(raw("V6", state="CA", lat=34.05, lon=-118.24)).matches == []  # >750 mi
+    assert run(raw("V7", miles=120000)).matches == []
+    assert run(raw("V8", make="Toyota", model="Tacoma")).matches == []
+
+
+def test_big_lowball_is_held_back_not_pitched():
+    r = run(raw("V9", price=45000))  # our 33,700 is 25% under a 45k ask
+    assert r.matches == [] and len(r.priced_out) == 1
+
+
+def test_thin_market_goes_to_manual_vauto_list():
+    r = run(raw("V10"), price_fn=lambda l: None)
+    assert r.matches == [] and len(r.thin_market) == 1
+
+
+def test_appraiser_widens_radius_until_15_comps():
+    calls = []
+    pool = {250: [40000] * 6, 500: [40000] * 12, 800: [41000] * 17}
+
+    def fetch(l, radius):
+        calls.append(radius)
+        return pool[radius]
+    mp = Appraiser(fetch, S).price(parse_listing(raw("X")))
+    assert calls == [250, 500, 800] and mp.comp_count == 17 and mp.radius_used == 800
+
+
+def test_appraiser_accepts_10_at_widest_radius_rejects_fewer():
+    ok = Appraiser(lambda l, r: [40000] * (11 if r == 800 else 3), S).price(parse_listing(raw("Y")))
+    assert ok.comp_count == 11
+    thin = Appraiser(lambda l, r: [40000] * 9, S).price(parse_listing(raw("Z")))
+    assert thin is None
+
+
+def test_appraiser_caches_same_vehicle():
+    n = []
+    a = Appraiser(lambda l, r: n.append(r) or [40000] * 20, S)
+    a.price(parse_listing(raw("A")))
+    a.price(parse_listing(raw("B")))
+    assert n == [250]
 
 
 def test_dedupes_vin_and_groups_by_dealer():
-    ms = run(raw("A"), raw("A"), raw("B"), raw("C", dealer_id="d2"))
+    ms = run(raw("A"), raw("A"), raw("B"), raw("C", dealer_id="d2")).matches
     assert len(ms) == 3
     g = group_by_dealer(ms)
     assert len(g["d1"]) == 2 and len(g["d2"]) == 1
 
 
 def test_email_has_numbers_and_relay_ask_when_no_ucm_name():
-    ms = run(raw("V1"))
-    subject, body = compose(ms, None, S)
-    assert "used car manager" in body
-    assert "$33,200" in body and "VIN V1" in body
-    assert "stop" in body.lower()
+    ms = run(raw("V1")).matches
+    _, body = compose(ms, None, S)
+    assert "used car manager" in body and "$33,700" in body and "stop" in body.lower()
 
 
 def test_store_cooldown(tmp_path: Path):
     st = Store(tmp_path / "x.sqlite")
     assert not st.dealer_in_cooldown("d1", 14)
-    st.record("d1", "V1", "draft", 38000, 33200, 75)
-    assert st.dealer_in_cooldown("d1", 14)
-    assert st.vin_already_pitched("V1")
+    st.record("d1", "V1", "draft", 36000, 33700, 75)
+    assert st.dealer_in_cooldown("d1", 14) and st.vin_already_pitched("V1")
 
 
 def test_buy_box_csv_loads():

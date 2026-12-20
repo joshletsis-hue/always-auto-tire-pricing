@@ -9,9 +9,9 @@ CSV columns (header required):
   label, year_min, year_max, make, model, trim_contains, max_miles, max_price,
   target_retail, recon_estimate, target_gross
 
-target_retail = what YOU will retail it for (vAuto market avg x your price-to-market).
-Leave blank and the dealer's asking price is used as the retail basis, which is lazy
-and will make you overpay; fill it in.
+Retail basis comes from the comp-based appraisal (market avg x 95%). target_retail,
+recon_estimate and target_gross are optional per-row OVERRIDES; leave blank to use the
+[appraisal] defaults in config.toml. The dealer's asking price is never used as retail.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import CostModel
+from .config import Settings
 from .models import Listing
 
 
@@ -34,8 +34,8 @@ class BuyRule:
     max_miles: int = 0
     max_price: float = 0
     target_retail: float = 0
-    recon_estimate: float = 1200
-    target_gross: float = 2500
+    recon_estimate: float = 0   # 0 = use config default
+    target_gross: float = 0     # 0 = use config default
 
     def matches(self, l: Listing) -> bool:
         if not (self.year_min <= l.year <= self.year_max):
@@ -52,10 +52,10 @@ class BuyRule:
             return False
         return True
 
-    def max_offer(self, l: Listing, transport: float, cost: CostModel) -> float:
-        retail_basis = self.target_retail or l.price
-        offer = (retail_basis - self.recon_estimate - self.target_gross
-                 - transport - cost.pack - cost.buy_fee)
+    def max_offer(self, retail: float, transport: float, s: Settings) -> float:
+        recon = self.recon_estimate or s.appraisal.recon
+        gross = self.target_gross or s.appraisal.target_gross
+        offer = retail - recon - gross - transport - s.cost.pack - s.cost.buy_fee
         return round_down(offer, 100)
 
 
@@ -84,7 +84,7 @@ def load_buy_box(path: str | Path) -> list[BuyRule]:
                 max_miles=_num(row.get("max_miles"), int),
                 max_price=_num(row.get("max_price")),
                 target_retail=_num(row.get("target_retail")),
-                recon_estimate=_num(row.get("recon_estimate"), default=1200),
-                target_gross=_num(row.get("target_gross"), default=2500),
+                recon_estimate=_num(row.get("recon_estimate")),
+                target_gross=_num(row.get("target_gross")),
             ))
     return rules

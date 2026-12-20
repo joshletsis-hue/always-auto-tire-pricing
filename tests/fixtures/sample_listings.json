@@ -3,7 +3,7 @@
   {
    "id": "1FTFW1E50NFA00001",
    "vin": "1FTFW1E50NFA00001",
-   "price": 38000,
+   "price": 36000,
    "miles": 40000,
    "dom_active": 94,
    "build": {
@@ -14,19 +14,19 @@
    },
    "dealer": {
     "id": "d1",
-    "name": "Austin Ford",
+    "name": "Dallas Ford",
     "dealer_type": "franchise",
     "state": "TX",
-    "city": "Austin",
-    "zip": "78701",
-    "latitude": 30.27,
-    "longitude": -97.74
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 32.78,
+    "longitude": -96.8
    }
   },
   {
    "id": "1FTFW1E50NFA00002",
    "vin": "1FTFW1E50NFA00002",
-   "price": 41000,
+   "price": 38500,
    "miles": 40000,
    "dom_active": 71,
    "build": {
@@ -37,19 +37,19 @@
    },
    "dealer": {
     "id": "d1",
-    "name": "Austin Ford",
+    "name": "Dallas Ford",
     "dealer_type": "franchise",
     "state": "TX",
-    "city": "Austin",
-    "zip": "78701",
-    "latitude": 30.27,
-    "longitude": -97.74
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 32.78,
+    "longitude": -96.8
    }
   },
   {
    "id": "1FTFW1E50NFA00003",
    "vin": "1FTFW1E50NFA00003",
-   "price": 38000,
+   "price": 36000,
    "miles": 40000,
    "dom_active": 20,
    "build": {
@@ -60,19 +60,19 @@
    },
    "dealer": {
     "id": "d1",
-    "name": "Austin Ford",
+    "name": "Dallas Ford",
     "dealer_type": "franchise",
     "state": "TX",
-    "city": "Austin",
-    "zip": "78701",
-    "latitude": 30.27,
-    "longitude": -97.74
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 32.78,
+    "longitude": -96.8
    }
   },
   {
    "id": "1FTFW1E50NFA00004",
    "vin": "1FTFW1E50NFA00004",
-   "price": 38000,
+   "price": 36000,
    "miles": 40000,
    "dom_active": 75,
    "build": {
@@ -83,19 +83,19 @@
    },
    "dealer": {
     "id": "d1",
-    "name": "Austin Ford",
+    "name": "Dallas Ford",
     "dealer_type": "franchise",
-    "state": "OH",
-    "city": "Austin",
-    "zip": "78701",
-    "latitude": 39.96,
-    "longitude": -83.0
+    "state": "NE",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 41.26,
+    "longitude": -95.93
    }
   },
   {
    "id": "1FTFW1E50NFA00005",
    "vin": "1FTFW1E50NFA00005",
-   "price": 38000,
+   "price": 44900,
    "miles": 40000,
    "dom_active": 120,
    "build": {
@@ -109,10 +109,449 @@
     "name": "OKC Ford",
     "dealer_type": "franchise",
     "state": "OK",
-    "city": "Austin",
-    "zip": "78701",
+    "city": "Dallas",
+    "zip": "75201",
     "latitude": 35.47,
     "longitude": -97.52
+   }
+  },
+  {
+   "id": "3GCUY1ED0NG000006",
+   "vin": "3GCUY1ED0NG000006",
+   "price": 39000,
+   "miles": 40000,
+   "dom_active": 88,
+   "build": {
+    "year": 2022,
+    "make": "Chevrolet",
+    "model": "Silverado 1500",
+    "trim": "LT"
+   },
+   "dealer": {
+    "id": "d7",
+    "name": "Fort Worth Chevy",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 32.78,
+    "longitude": -96.8
+   }
+  }
+ ],
+ "comps": [
+  {
+   "id": "C0",
+   "vin": "C0",
+   "price": 39050,
+   "miles": 48651,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.708460242162346,
+    "longitude": -97.34173522861403
+   }
+  },
+  {
+   "id": "C1",
+   "vin": "C1",
+   "price": 39544,
+   "miles": 33863,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.49726105225517,
+    "longitude": -97.53030536112675
+   }
+  },
+  {
+   "id": "C2",
+   "vin": "C2",
+   "price": 41168,
+   "miles": 42439,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.67323401068131,
+    "longitude": -97.74368424793546
+   }
+  },
+  {
+   "id": "C3",
+   "vin": "C3",
+   "price": 38616,
+   "miles": 42773,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.459660240743034,
+    "longitude": -97.34263195052523
+   }
+  },
+  {
+   "id": "C4",
+   "vin": "C4",
+   "price": 38508,
+   "miles": 52801,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.467232316432884,
+    "longitude": -97.36707598059553
+   }
+  },
+  {
+   "id": "C5",
+   "vin": "C5",
+   "price": 39437,
+   "miles": 49370,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.76716241733236,
+    "longitude": -97.2591435254331
+   }
+  },
+  {
+   "id": "C6",
+   "vin": "C6",
+   "price": 38625,
+   "miles": 30731,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.21526751659608,
+    "longitude": -97.4751525163239
+   }
+  },
+  {
+   "id": "C7",
+   "vin": "C7",
+   "price": 40061,
+   "miles": 52494,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "independent",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 33.32995963827837,
+    "longitude": -97.54673005465037
+   }
+  },
+  {
+   "id": "D0",
+   "vin": "D0",
+   "price": 38118,
+   "miles": 47289,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.666507499881913,
+    "longitude": -96.91366278095171
+   }
+  },
+  {
+   "id": "D1",
+   "vin": "D1",
+   "price": 40030,
+   "miles": 48116,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.669925335077274,
+    "longitude": -96.29259962462295
+   }
+  },
+  {
+   "id": "D2",
+   "vin": "D2",
+   "price": 38896,
+   "miles": 54934,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.737881039721323,
+    "longitude": -96.46934484377145
+   }
+  },
+  {
+   "id": "D3",
+   "vin": "D3",
+   "price": 38088,
+   "miles": 43637,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.851273392698772,
+    "longitude": -97.26936296795729
+   }
+  },
+  {
+   "id": "D4",
+   "vin": "D4",
+   "price": 40630,
+   "miles": 33276,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.655771879768416,
+    "longitude": -98.5776302365282
+   }
+  },
+  {
+   "id": "D5",
+   "vin": "D5",
+   "price": 41522,
+   "miles": 39712,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.63626698794174,
+    "longitude": -96.59808555608038
+   }
+  },
+  {
+   "id": "D6",
+   "vin": "D6",
+   "price": 40955,
+   "miles": 53304,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.750239910043273,
+    "longitude": -98.50163082082808
+   }
+  },
+  {
+   "id": "D7",
+   "vin": "D7",
+   "price": 40079,
+   "miles": 51964,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.656954918734808,
+    "longitude": -96.45247810008183
+   }
+  },
+  {
+   "id": "D8",
+   "vin": "D8",
+   "price": 41987,
+   "miles": 46363,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.853859225528495,
+    "longitude": -97.1158514617388
+   }
+  },
+  {
+   "id": "D9",
+   "vin": "D9",
+   "price": 40412,
+   "miles": 31131,
+   "dom_active": 75,
+   "build": {
+    "year": 2022,
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "XLT"
+   },
+   "dealer": {
+    "id": "d1",
+    "name": "Dallas Ford",
+    "dealer_type": "franchise",
+    "state": "TX",
+    "city": "Dallas",
+    "zip": "75201",
+    "latitude": 29.744068091905284,
+    "longitude": -97.83119196587958
    }
   }
  ]

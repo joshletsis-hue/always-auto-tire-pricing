@@ -38,6 +38,14 @@ class Match:
     distance_miles: float
     transport_cost: float
     max_offer: float
+    market_avg: float = 0
+    comp_count: int = 0
+    comp_radius: int = 0
+
+    @property
+    def their_price_to_market(self) -> float:
+        """Dealer's ask vs market. >100% at 60+ days = overpriced and probably stale."""
+        return self.listing.price / self.market_avg if self.market_avg else 0
 
     @property
     def spread(self) -> float:
