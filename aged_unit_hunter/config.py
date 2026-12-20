@@ -17,6 +17,10 @@ DEFAULT_EXCLUDED_STATES = [
 class CostModel:
     transport_per_mile: float = 1.10
     transport_minimum: float = 250.0
+    # Close enough to send your own driver instead of a truck. Not free: driver time,
+    # fuel, and a ride back. Set self_pickup_cost = 0 if you really treat it as free.
+    self_pickup_within_miles: float = 175.0
+    self_pickup_cost: float = 150.0
     pack: float = 0.0          # your internal pack per unit
     buy_fee: float = 0.0       # anything you pay to acquire (title, wire, etc.)
 
@@ -30,7 +34,7 @@ class Appraisal:
     target_comps: int = 15     # stop widening once we have this many
     price_to_market: float = 0.95
     recon: float = 1500.0
-    target_gross: float = 2500.0   # set to your vAuto default appraisal gross
+    target_gross: float = 2500.0   # gross AFTER recon and shipping
     comp_mileage_band: int = 20000  # comps within +/- this many miles
 
 

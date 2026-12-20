@@ -29,9 +29,9 @@ def run(*raws, price_fn=FLAT):
 
 def test_offer_uses_95_pct_of_market_and_1500_recon():
     [m] = run(raw("V1")).matches
-    # Dallas ~ 115 mi straight, 138 road x 1.10 = 152 -> $250 minimum
-    assert m.transport_cost == 250
-    assert m.max_offer == 33700  # 38000 - 1500 - 2500 - 250 = 33750 -> round down
+    # Dallas ~125 mi straight, ~150 est. road -> inside 175, own driver $150
+    assert m.transport_cost == 150
+    assert m.max_offer == 33800  # 38000 - 1500 recon - 2500 gross - 150 pickup
     assert m.their_price_to_market == 0.9
 
 
@@ -46,7 +46,7 @@ def test_filters():
 
 
 def test_big_lowball_is_held_back_not_pitched():
-    r = run(raw("V9", price=45000))  # our 33,700 is 25% under a 45k ask
+    r = run(raw("V9", price=45000))  # our 33,800 is 25% under a 45k ask
     assert r.matches == [] and len(r.priced_out) == 1
 
 
@@ -91,16 +91,23 @@ def test_dedupes_vin_and_groups_by_dealer():
 def test_email_has_numbers_and_relay_ask_when_no_ucm_name():
     ms = run(raw("V1")).matches
     _, body = compose(ms, None, S)
-    assert "used car manager" in body and "$33,700" in body and "stop" in body.lower()
+    assert "used car manager" in body and "$33,800" in body and "stop" in body.lower()
 
 
 def test_store_cooldown(tmp_path: Path):
     st = Store(tmp_path / "x.sqlite")
     assert not st.dealer_in_cooldown("d1", 14)
-    st.record("d1", "V1", "draft", 36000, 33700, 75)
+    st.record("d1", "V1", "draft", 36000, 33800, 75)
     assert st.dealer_in_cooldown("d1", 14) and st.vin_already_pitched("V1")
 
 
 def test_buy_box_csv_loads():
     rules = load_buy_box(Path(__file__).parent.parent / "data" / "buy_box.example.csv")
     assert len(rules) == 3 and rules[2].trim_contains == "LT"
+
+
+def test_long_haul_uses_truck_rate():
+    # Houston ~341 straight, ~409 est. road x 1.10 = ~450
+    [m] = run(raw("H1", lat=29.76, lon=-95.37)).matches
+    assert 400 < m.transport_cost < 500
+    assert m.max_offer == (38000 - 1500 - 2500 - m.transport_cost) // 100 * 100

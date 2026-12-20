@@ -30,6 +30,8 @@ buyer_email = ""
 [cost]
 transport_per_mile = 1.10
 transport_minimum = 250
+self_pickup_within_miles = 175   # road miles; covers all of DFW. Inside this you send your own driver
+self_pickup_cost = 150           # driver time + fuel + ride back
 pack = 0
 buy_fee = 0
 
@@ -40,5 +42,5 @@ min_comps = 10
 target_comps = 15
 price_to_market = 0.95
 recon = 1500
-target_gross = 2500           # <-- set to the default gross your vAuto appraisals use
+target_gross = 2500           # gross after $1,500 recon and shipping
 comp_mileage_band = 20000

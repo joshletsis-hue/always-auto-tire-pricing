@@ -49,7 +49,7 @@ def evaluate(listings: Iterable[Listing], rules: list[BuyRule], s: Settings, pri
             if mp is None:
                 res.thin_market.append(l)
                 continue
-        transport = max(s.cost.transport_minimum, road_miles(dist) * s.cost.transport_per_mile)
+        transport = shipping_cost(road_miles(dist), s)
         offer = rule.max_offer(mp.retail(s.appraisal.price_to_market), transport, s)
         m = Match(l, rule.label, round(dist), round(transport), offer,
                   mp.market_avg, mp.comp_count, mp.radius_used)
@@ -60,6 +60,13 @@ def evaluate(listings: Iterable[Listing], rules: list[BuyRule], s: Settings, pri
     # Oldest units first, then smallest gap between their ask and our number.
     res.matches.sort(key=lambda m: (-m.listing.days_on_market, m.spread / max(m.listing.price, 1)))
     return res
+
+
+def shipping_cost(road_mi: float, s: Settings) -> float:
+    c = s.cost
+    if road_mi <= c.self_pickup_within_miles:
+        return c.self_pickup_cost
+    return max(c.transport_minimum, road_mi * c.transport_per_mile)
 
 
 def group_by_dealer(matches: list[Match]) -> dict[str, list[Match]]:
