@@ -123,4 +123,4 @@ def test_gross_slides_with_retail_and_offer_never_inverts():
 
 def test_per_row_gross_override_wins():
     r = BuyRule("x", 2020, 2024, "Ford", target_gross=3000)
-    assert r.max_offer(38000, 150, S) == 38000 - 1500 - 3000 - 150
+    assert r.max_offer(38000, 150, S) == 33300  # 33,350 rounded down to the $100
