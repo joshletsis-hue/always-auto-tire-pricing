@@ -111,3 +111,16 @@ def test_long_haul_uses_truck_rate():
     [m] = run(raw("H1", lat=29.76, lon=-95.37)).matches
     assert 400 < m.transport_cost < 500
     assert m.max_offer == (38000 - 1500 - 2500 - m.transport_cost) // 100 * 100
+
+
+def test_gross_slides_with_retail_and_offer_never_inverts():
+    a = S.appraisal
+    assert a.gross_for(8000) == 1500 and a.gross_for(17500) == 2000 and a.gross_for(40000) == 2500
+    rule = RULES[0]
+    offers = [rule.max_offer(r, 150, S) for r in range(8000, 45000, 250)]
+    assert offers == sorted(offers)  # pricier retail -> never a lower offer
+
+
+def test_per_row_gross_override_wins():
+    r = BuyRule("x", 2020, 2024, "Ford", target_gross=3000)
+    assert r.max_offer(38000, 150, S) == 38000 - 1500 - 3000 - 150

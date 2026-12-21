@@ -34,7 +34,19 @@ class Appraisal:
     target_comps: int = 15     # stop widening once we have this many
     price_to_market: float = 0.95
     recon: float = 1500.0
-    target_gross: float = 2500.0   # gross AFTER recon and shipping
+    # Gross AFTER recon and shipping, by retail price. Linear between points, flat past
+    # the ends: <=$10k -> $1,500, $17.5k -> $2,000, >=$25k -> $2,500. A smooth slide
+    # (not brackets) so a pricier car never gets a lower offer than a cheaper one.
+    gross_curve: list[list[float]] = field(default_factory=lambda: [[10000, 1500], [25000, 2500]])
+
+    def gross_for(self, retail: float) -> float:
+        pts = sorted(self.gross_curve)
+        if retail <= pts[0][0]:
+            return pts[0][1]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if retail <= x1:
+                return y0 + (y1 - y0) * (retail - x0) / (x1 - x0)
+        return pts[-1][1]
     comp_mileage_band: int = 20000  # comps within +/- this many miles
 
 

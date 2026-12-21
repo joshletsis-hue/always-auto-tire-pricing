@@ -42,5 +42,7 @@ min_comps = 10
 target_comps = 15
 price_to_market = 0.95
 recon = 1500
-target_gross = 2500           # gross after $1,500 recon and shipping
+# Gross after recon and shipping, sliding with retail price: [retail, gross] points.
+# <=$10k -> $1,500 | $17.5k -> $2,000 | >=$25k -> $2,500. Add points to reshape.
+gross_curve = [[10000, 1500], [25000, 2500]]
 comp_mileage_band = 20000

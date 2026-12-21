@@ -15,7 +15,10 @@ already contacted.
    year, make, model and trim, ±20k miles) around Wichita Falls. It starts at 250 miles,
    widens to 500, then 800, until it has 15 cars (it accepts 10 at the widest radius).
    Retail = market average × 95%.
-   Max offer = retail − $1,500 recon − gross − transport.
+   Max offer = retail − $1,500 recon − shipping − gross. Gross slides with retail
+   price: $1,500 at $10k and under, $2,000 at $17.5k, $2,500 at $25k and up.
+   Shipping is a flat $150 for your own driver within 175 road miles, otherwise a
+   truck at $1.10/mile ($250 minimum).
    - Units with too few comps go to `appraise_in_vauto.csv` for you to appraise by hand.
    - Units where your number is more than 20% under their ask go to `priced_out.csv`, not
      email.

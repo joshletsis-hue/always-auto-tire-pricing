@@ -54,7 +54,7 @@ class BuyRule:
 
     def max_offer(self, retail: float, transport: float, s: Settings) -> float:
         recon = self.recon_estimate or s.appraisal.recon
-        gross = self.target_gross or s.appraisal.target_gross
+        gross = self.target_gross or s.appraisal.gross_for(retail)
         offer = retail - recon - gross - transport - s.cost.pack - s.cost.buy_fee
         return round_down(offer, 100)
 
